@@ -13,6 +13,10 @@ session_start();
 <body>
   <h1>Register</h1>
   <form method="post" action="register.php">
+    <!-- Add CSRF token to the registration form -->
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
+
+    
     <label>Username <input name="username" required></label><br>
     <label>Password <input type="password" name="password" required></label><br>
     <button type="submit">Register</button>
