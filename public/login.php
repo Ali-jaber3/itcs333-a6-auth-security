@@ -14,6 +14,9 @@ session_start();
 <body>
   <h1>Login</h1>
   <form method="post" action="login.php">
+
+    <!-- Add CSRF token to the login form -->
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token()) ?>">
     <label>Username <input name="username" required></label><br>
     <label>Password <input type="password" name="password" required></label><br>
     <button type="submit">Login</button>
